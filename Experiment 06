@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+long long square(int n);
+unsigned long long factorial(int n);
+
+int main()
+{
+    int n;
+    long long res;
+    unsigned long long fact;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n < 0 || n > 20)
+    {
+        printf("Enter a number between 0 and 20.");
+        return 0;
+    }
+
+    res = square(n);
+    fact = factorial(n);
+
+    printf("\nSquare of %d = %lld", n, res);
+    printf("\nFactorial of %d = %llu", n, fact);
+
+    return 0;
+}
+
+// Function to find square
+long long square(int n)
+{
+    return (long long)n * n;
+}
+
+// Recursive function to find factorial
+unsigned long long factorial(int n)
+{
+    if (n == 0 || n == 1)
+    {
+        return 1;
+    }
+    else
+    {
+        return n * factorial(n - 1);
+    }
+}
